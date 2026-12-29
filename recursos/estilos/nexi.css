@@ -682,3 +682,32 @@ ol li:before {
   .orientacion a {gap:8px}
   .atencion .btn {font-size:14px;gap:6px}
 }
+
+.hero .domicilio {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:fit-content;
+  max-width:43vw;
+  margin-top:19px;
+  padding-block:8px;
+  font-size:clamp(15px,1.2vw,18px);
+  font-weight:650;
+  text-underline-offset:4px;
+}
+.domicilio svg,.domicilio .flecha {color:#efadff;flex:none}
+.solicitar-recogida {
+  display:grid;
+  grid-template-columns:22px 1fr;
+  align-items:center;
+  gap:5px 12px;
+  cursor:pointer;
+  padding:16px;
+  background:#f8f3ff;
+  border:1px solid #d7c5eb;
+  border-radius:12px;
+}
+.solicitar-recogida:has(:checked) {background:#f1e6ff;border-color:#7724c2}
+.solicitar-recogida input {width:21px;height:21px;accent-color:#6314ae;margin:0;padding:0;cursor:pointer}
+#nota-recogida {grid-column:2;font-size:14px;color:#58416c;font-weight:400}
+@media(max-width:760px){.hero .domicilio{max-width:100%}}

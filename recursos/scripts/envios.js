@@ -67,7 +67,15 @@ if (quote) {
     );
   const nombres = new Intl.DisplayNames(["es-CO"], { type: "region" });
   const paises = codigos.map((c) => nombres.of(c)).sort((a, b) => a.localeCompare(b, "es"));
-  const { paisOrigen, pais } = quote.elements;
+  const { paisOrigen, pais, recoleccion, origen } = quote.elements;
+  recoleccion.checked = new URLSearchParams(location.search).get("recoleccion") === "1";
+  function actualizarRecogida() {
+    origen.required = recoleccion.checked;
+    document.querySelector("#obligatoria").hidden = !recoleccion.checked;
+  }
+  recoleccion.addEventListener("change", actualizarRecogida);
+  window.addEventListener("pageshow", actualizarRecogida);
+  actualizarRecogida();
   for (const campo of [paisOrigen, pais]) {
     campo.add(new Option("Selecciona un país", ""));
     for (const nombre of paises) campo.add(new Option(nombre, nombre));
@@ -91,6 +99,7 @@ if (quote) {
     const names = {
       oficina: "Atención",
       tipo: "Envío",
+      recoleccion: "Recolección del paquete",
       paisOrigen: "País de origen",
       origen: "Ciudad de origen",
       pais: "País de destino",
