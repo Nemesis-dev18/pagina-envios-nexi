@@ -688,9 +688,31 @@ main section,
   }
 }
 
-/* Accesos táctiles a los seis servicios */
+/* Iconos de servicios */
 .icono-envio {
-  display: none;
+  display: block;
+  flex: none;
+  color: #5c16a4;
+}
+@media (min-width: 761px) {
+  .servicios-movil a {
+    padding: clamp(16px, 1.6vw, 24px);
+    font-size: clamp(19px, 1.6vw, 23px);
+  }
+  .servicios-movil .icono-envio {
+    width: 50px;
+    height: 50px;
+    padding: 7px;
+    background: #ede1ff;
+    border-radius: 15px;
+    transition: transform var(--respuesta), background-color var(--respuesta);
+  }
+  .servicios-movil a:is(:hover,:focus-visible) .icono-envio {
+    background-color: white;
+  }
+  html:not(.quiet) .servicios-movil a:is(:hover,:focus-visible) .icono-envio {
+    transform: scale(1.06);
+  }
 }
 .grid .detalle-compra {
   color: inherit;
