@@ -260,7 +260,7 @@ main section,
 .hero::after {
   content: none;
 }
-.airspace {
+.airspace, .contorno {
   position: absolute;
   pointer-events: none;
   right: 0;
@@ -269,10 +269,10 @@ main section,
   width: 52.5%;
   aspect-ratio: 840/976;
   z-index: -2;
-  mix-blend-mode: screen;
+  isolation: isolate;
 }
 /* Borde del globo detrás de la estela y del avión. */
-.airspace::after {
+.contorno::after {
   content: "";
   position: absolute;
   left: 49.8%;
@@ -281,8 +281,8 @@ main section,
   height: 47.4%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: clamp(1.5px, .2vw, 3px) solid #ffeaff;
-  box-shadow: 0 0 12px #ebb6ff, inset 0 0 10px #dba0ff;
+  border: clamp(1.5px, .2vw, 3px) solid #210537;
+  box-shadow: 0 0 3px #21053780;
   mask-image: conic-gradient(black 52deg, transparent 58deg 80deg, black 86deg 221deg, transparent 228deg 281deg, black 287deg);
   z-index: -1;
 }
@@ -291,6 +291,7 @@ main section,
     background: radial-gradient(ellipse 95% 49% at 50% 79%, #9651da, #60229f 51%, transparent 100%), #290e50;
   }
 }
+.airspace {mix-blend-mode: screen;}
 .airspace:before {
   mix-blend-mode: screen;
   content: "";
@@ -346,7 +347,7 @@ main section,
   }
 }
 @media (max-width: 760px) {
-  .airspace {
+  .airspace, .contorno {
     top: auto;
     bottom: -18vw;
     width: 96%;
@@ -361,7 +362,7 @@ main section,
   }
 }
 @media (min-width: 1640px) {
-  .airspace {
+  .airspace, .contorno {
     width: min(52.5%, 1040px);
     right: max(0px, 50% - 1000px);
   }
