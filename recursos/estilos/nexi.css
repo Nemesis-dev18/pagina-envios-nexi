@@ -740,3 +740,13 @@ ol li:before {
 #datos-recogida legend { color: #57168e; font-weight: 700; padding-inline: 6px; }
 #datos-recogida label { display: block; margin-bottom: 14px; }
 #datos-recogida p { margin: 0; font-size: 14px; color: #58416c; }
+
+.politicas {padding-inline:max(6vw, (100% - 880px) / 2)}
+.politicas article {padding-block:24px;border-bottom:1px solid #d4c3eb}
+.politicas h2,.identidad h2 {margin:0 0 14px;color:#511291;font-size:clamp(23px,3vw,32px);letter-spacing:-.035em}
+.politicas p,.politicas ul,.identidad p {max-width:none;font-size:17px;line-height:1.7;margin:0}
+.politicas ul {padding-left:1.25em}
+.politicas li+li {margin-top:10px}
+.politicas>p {margin-bottom:20px;overflow-wrap:anywhere}
+.identidad {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-block:36px}
+.identidad article {border-top:2px solid #8731d0;padding-top:20px}
