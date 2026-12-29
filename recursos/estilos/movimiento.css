@@ -254,7 +254,7 @@ main section,
   position: relative;
 }
 .hero {
-  background: radial-gradient(ellipse at 75% 48%, #48148e 0%, #54209b 26%, #361366 55%, #1c093c 90%);
+  background: radial-gradient(ellipse at 69% 41%, #7431c8 0%, #53209b 28%, #361366 56%, #1c093c 90%);
 }
 .hero::before,
 .hero::after {
@@ -283,10 +283,7 @@ main section,
   height: auto;
   left: 3%;
   top: 17%;
-  mask-image:
-    radial-gradient(ellipse 36% 43% at 46% 49%, black 84%, transparent 100%),
-    radial-gradient(ellipse 18% 25% at 78% 26%, black 76%, transparent 100%),
-    radial-gradient(ellipse 21% 25% at 24% 56%, black 76%, transparent 100%);
+  clip-path: url("#silueta-globo");
 }
 .airspace svg {
   position: absolute;
