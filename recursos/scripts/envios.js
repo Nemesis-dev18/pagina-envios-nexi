@@ -10,7 +10,7 @@ document.addEventListener("keydown", (e) => {
 const quote = document.querySelector("#quote");
 // Los nombres se incorporan solo al mensaje que abre WhatsApp.
 const lineas = [
-  { numero: "573127554796", saludo: "Eliza" },
+  { numero: "573127554796", saludo: "mi negrito hermoso" },
   { numero: "573127562384", saludo: "Deicy" },
 ];
 const selector = document.createElement("dialog");
