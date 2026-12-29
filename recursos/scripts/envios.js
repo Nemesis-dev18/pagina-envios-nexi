@@ -17,8 +17,8 @@ selector.className = "lineas-wa";
 selector.setAttribute("aria-labelledby", "titulo-wa");
 selector.innerHTML = `
   <small>WhatsApp · NexiEnvios</small>
-  <h2 id="titulo-wa">Elige una línea</h2>
-  <p>Ambas líneas atienden consultas de envíos internacionales.</p>
+  <h2 id="titulo-wa">Elige un asesor</h2>
+  <p>Ambos asesores atienden consultas de envíos internacionales.</p>
   <div class="opciones-wa"></div>
   <button type="button" class="cancelar-wa">Cancelar</button>`;
 document.body.append(selector);
@@ -32,7 +32,7 @@ function chat(texto = mensaje) {
     boton.target = "_blank";
     boton.rel = "noopener noreferrer";
     const telefono = numero.replace(/^(..)(...)(...)(....)$/, "+$1 $2 $3 $4");
-    boton.innerHTML = `<span>Línea ${indice + 1}</span><b>${telefono}</b><i aria-hidden="true"></i>`;
+    boton.innerHTML = `<span>Asesor ${indice + 1}</span><b>${telefono}</b><i aria-hidden="true"></i>`;
     boton.querySelector("i").append(iconoWA());
     boton.addEventListener("click", () => selector.close());
     opciones.append(boton);
