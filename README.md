@@ -32,7 +32,7 @@ Abre [localhost en el puerto 8000](http://127.0.0.1:8000/) y pulsa `Ctrl+C` en l
 | Instagram, Facebook, LinkedIn y TikTok | [redes.js](recursos/scripts/redes.js) |
 | Aviso de cookies y controles de privacidad | [preferencias.js](recursos/scripts/preferencias.js) y [preferencias.css](recursos/estilos/preferencias.css) |
 
-Para activar una red social, añade su URL completa con `https://` en `redes.js`. Si cambias el número de WhatsApp, actualiza tanto `envios.js` como los enlaces `wa.me` y `tel:` de las páginas HTML.
+Para activar una red social, añade su URL completa con `https://` en `redes.js`. Los botones de WhatsApp permiten elegir entre dos líneas antes de abrir el chat. Si cambias un número, actualiza tanto `envios.js` como los enlaces `wa.me` y `tel:` de las páginas HTML.
 
 ## Privacidad
 
