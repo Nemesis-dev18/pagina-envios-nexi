@@ -729,3 +729,14 @@ ol li:before {
   .opciones-wa a {padding-inline:10px}
   .fila-telefono .dato b {font-size:14px}
 }
+
+#datos-recogida {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #d7c5eb;
+  border-radius: 12px;
+}
+#datos-recogida legend { color: #57168e; font-weight: 700; padding-inline: 6px; }
+#datos-recogida label { display: block; margin-bottom: 14px; }
+#datos-recogida p { margin: 0; font-size: 14px; color: #58416c; }

@@ -5,9 +5,9 @@
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="noindex,nofollow" name="robots" />
     <title>Cotiza tu envío internacional | NexiEnvios</title>
-    <link href="../recursos/estilos/nexi.css?v=7" rel="stylesheet" />
+    <link href="../recursos/estilos/nexi.css?v=9" rel="stylesheet" />
     <script defer="" src="../recursos/scripts/redes.js"></script>
-    <script defer="" src="../recursos/scripts/envios.js?v=8"></script>
+    <script defer="" src="../recursos/scripts/envios.js?v=9"></script>
     <meta content="service" name="page-type" />
     <meta content="other" name="site-kind" />
     <link rel="stylesheet" href="../recursos/estilos/movimiento.css?v=5" />
@@ -44,10 +44,22 @@
         </p>
         <form id="quote">
           <label class="wide solicitar-recogida">
-            <input type="checkbox" name="recoleccion" value="A domicilio" aria-describedby="nota-recogida" />
+            <input type="checkbox" name="recoleccion" value="A domicilio" aria-describedby="nota-recogida" aria-controls="datos-recogida" />
             <span>Quiero que recojan mi paquete en mi domicilio</span>
-            <span id="nota-recogida">Indica la ciudad de origen. Confirmaremos la cobertura y el horario por WhatsApp.</span>
+            <span id="nota-recogida">Indica la ciudad y la dirección de recogida. Confirmaremos la cobertura y el horario por WhatsApp.</span>
           </label>
+          <fieldset class="wide" id="datos-recogida" hidden disabled>
+            <legend>Datos de recogida</legend>
+            <label>
+              Dirección de recogida *
+              <input name="direccionRecogida" maxlength="160" pattern=".*\S.*" placeholder="Calle, número y apartamento o casa" />
+            </label>
+            <label>
+              Indicaciones adicionales (opcional)
+              <input name="indicaciones" maxlength="150" placeholder="Barrio, punto de referencia u horario preferido" />
+            </label>
+            <p>Al elegir un asesor, estos datos se incluirán en el enlace de WhatsApp.</p>
+          </fieldset>
           <label>
             Oficina de atención
             <select name="oficina" required="">
@@ -76,7 +88,7 @@
             Ciudad de origen<span id="obligatoria" hidden> *</span>
             <input maxlength="80" name="origen" pattern=".*\S.*" placeholder="Ej. Bogotá" />
           </label>
-          <label>
+          <label id="destino-ciudad">
             Ciudad y código postal de destino
             <input maxlength="100" name="ciudad" placeholder="Ej. Madrid, 28001" />
           </label>
@@ -114,7 +126,7 @@
         <h2>Preguntas frecuentes</h2>
         <details>
           <summary>¿Pueden recoger el paquete en mi domicilio?</summary>
-          <p>Sí. Al cotizar tu envío internacional, marca la opción de recolección a domicilio e indica tu ciudad. Nuestro equipo confirmará por WhatsApp si hay cobertura en tu zona y coordinará contigo la dirección y el horario.</p>
+          <p>Sí. Al cotizar tu envío internacional, marca la opción de recolección a domicilio e indica la ciudad y la dirección de recogida. Nuestro equipo confirmará la cobertura y el horario por WhatsApp.</p>
         </details>
         <details>
           <summary>¿Hacen envíos dentro del mismo país?</summary>

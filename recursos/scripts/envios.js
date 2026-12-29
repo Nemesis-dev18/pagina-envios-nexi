@@ -74,7 +74,15 @@ if (quote) {
   const { paisOrigen, pais, recoleccion, origen } = quote.elements;
   recoleccion.checked = new URLSearchParams(location.search).get("recoleccion") === "1";
   function actualizarRecogida() {
-    origen.required = recoleccion.checked;
+    const activo = recoleccion.checked;
+    const grupo = document.querySelector("#datos-recogida");
+    const destino = document.querySelector("#destino-ciudad");
+    grupo.hidden = grupo.disabled = !activo;
+    origen.required = quote.elements.direccionRecogida.required = activo;
+    const ciudad = origen.closest("label");
+    if (activo) grupo.querySelector("legend").after(ciudad);
+    else destino.before(ciudad);
+    destino.classList.toggle("wide", activo);
     document.querySelector("#obligatoria").hidden = !recoleccion.checked;
   }
   recoleccion.addEventListener("change", actualizarRecogida);
@@ -104,6 +112,8 @@ if (quote) {
       oficina: "Atención",
       tipo: "Envío",
       recoleccion: "Recolección del paquete",
+      direccionRecogida: "Dirección de recogida",
+      indicaciones: "Indicaciones de recogida",
       paisOrigen: "País de origen",
       origen: "Ciudad de origen",
       pais: "País de destino",
