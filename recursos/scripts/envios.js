@@ -8,11 +8,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const quote = document.querySelector("#quote");
-// Los nombres se incorporan solo al mensaje que abre WhatsApp.
-const lineas = [
-  { numero: "573127554796", saludo: "mi negrito hermoso" },
-  { numero: "573127562384", saludo: "Deicy" },
-];
+const lineas = ["573127554796", "573127562384"];
+const mensaje = "Buen día, NexiEnvios. Quiero cotizar un envío internacional.";
+const urlChat = (numero, texto) => "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
+const iconoWA = () => document.querySelector(".wa svg").cloneNode(true);
 const selector = document.createElement("dialog");
 selector.className = "lineas-wa";
 selector.setAttribute("aria-labelledby", "titulo-wa");
@@ -23,41 +22,46 @@ selector.innerHTML = `
   <div class="opciones-wa"></div>
   <button type="button" class="cancelar-wa">Cancelar</button>`;
 document.body.append(selector);
-let consulta = "";
-selector.addEventListener("close", () => {
-  consulta = "";
-});
 selector.querySelector(".cancelar-wa").onclick = () => selector.close();
-lineas.forEach(({ numero, saludo }, indice) => {
-  const boton = document.createElement("button");
-  boton.type = "button";
-  const telefono = numero.replace(/^(..)(...)(...)(....)$/, "+$1 $2 $3 $4");
-  boton.innerHTML = `<span>Línea ${indice + 1}</span><b>${telefono}</b><i aria-hidden="true">↗</i>`;
-  boton.onclick = () => {
-    const texto = "Hola, " + saludo + ". " + consulta;
-    selector.close();
-    window.open(
-      "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto),
-      "_blank",
-      "noopener,noreferrer",
-    );
-  };
-  selector.querySelector(".opciones-wa").append(boton);
-});
-function chat(texto) {
-  consulta = texto;
+function chat(texto = mensaje) {
+  const opciones = selector.querySelector(".opciones-wa");
+  opciones.replaceChildren();
+  lineas.forEach((numero, indice) => {
+    const boton = document.createElement("a");
+    boton.href = urlChat(numero, texto);
+    boton.target = "_blank";
+    boton.rel = "noopener noreferrer";
+    const telefono = numero.replace(/^(..)(...)(...)(....)$/, "+$1 $2 $3 $4");
+    boton.innerHTML = `<span>Línea ${indice + 1}</span><b>${telefono}</b><i aria-hidden="true"></i>`;
+    boton.querySelector("i").append(iconoWA());
+    boton.addEventListener("click", () => selector.close());
+    opciones.append(boton);
+  });
   selector.showModal();
 }
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach((enlace) => {
   enlace.setAttribute("aria-haspopup", "dialog");
   enlace.addEventListener("click", (e) => {
     e.preventDefault();
-    chat(
-      enlace.classList.contains("wa")
-        ? "Quiero consultar sobre un envío internacional."
-        : "Quisiera asesoría para mi envío internacional.",
-    );
+    chat();
   });
+});
+// El número sigue llamando. El icono abre directamente el chat de esa línea.
+document.querySelectorAll('a[href^="tel:+"]').forEach((tel) => {
+  const numero = tel.getAttribute("href").slice(5);
+  if (!lineas.includes(numero)) return;
+  const fila = document.createElement("span");
+  fila.className = "fila-telefono";
+  const enlace = document.createElement("a");
+  enlace.className = "wa-directo";
+  enlace.href = urlChat(numero, mensaje);
+  enlace.target = "_blank";
+  enlace.rel = "noopener noreferrer";
+  enlace.title = "WhatsApp +"+numero;
+  enlace.setAttribute("aria-label", "Escribir por WhatsApp al +" + numero);
+  enlace.append(iconoWA());
+  tel.before(fila);
+  fila.append(tel, enlace);
 });
 if (quote) {
   // Los dos selectores usan el mismo catálogo para evitar alias de un mismo país.
@@ -110,7 +114,7 @@ if (quote) {
     };
     chat(
       [
-        "Quiero cotizar un envío internacional.",
+        mensaje,
         ...Array.from(fields)
           .filter(([, v]) => v.trim())
           .map(([k, v]) => names[k] + ": " + v.trim()),
@@ -124,7 +128,7 @@ if (track)
     e.preventDefault();
     const { carrier, guia } = Object.fromEntries(new FormData(track));
     if (e.submitter?.value === "wa")
-      return chat("¿Me ayudas a consultar la guía internacional " + guia + " de " + carrier + "?");
+      return chat(mensaje + "\nConsulta de guía: " + guia + " (" + carrier + ")");
     const portal = {
       DHL: "https://www.dhl.com/co-es/home/rastreo.html?tracking-id=",
       FedEx: "https://www.fedex.com/fedextrack/?trknbr=",

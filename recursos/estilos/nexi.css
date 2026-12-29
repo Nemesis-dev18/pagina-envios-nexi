@@ -601,7 +601,7 @@ ol li:before {
   color: #501090;
   min-height: 44px;
 }
-.opciones-wa button {
+.opciones-wa a {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -615,7 +615,7 @@ ol li:before {
     background-color 0.2s,
     color 0.2s;
 }
-.opciones-wa button:is(:hover, :focus-visible) {
+.opciones-wa a:is(:hover, :focus-visible) {
   background: #5717a4;
   color: white;
 }
@@ -711,3 +711,21 @@ ol li:before {
 .solicitar-recogida input {width:21px;height:21px;accent-color:#6314ae;margin:0;padding:0;cursor:pointer}
 #nota-recogida {grid-column:2;font-size:14px;color:#58416c;font-weight:400}
 @media(max-width:760px){.hero .domicilio{max-width:100%}}
+
+.fila-telefono {display:inline-flex;align-items:center;gap:10px;vertical-align:middle;max-width:100%}
+.agent .fila-telefono {margin:0;font-size:inherit;color:inherit}
+.contacto-marca .fila-telefono {display:flex;border-bottom:1px solid #ffffff26}
+.contacto-marca .fila-telefono .dato {flex:1;min-width:0;border:none}
+.fila-telefono a.wa-directo, .opciones-wa i {
+  display:inline-grid;place-items:center;background:#087949;color:white;
+  width:40px;height:40px;border-radius:50%;flex:none;
+}
+.fila-telefono a.wa-directo:hover {background:#075c39}
+.fila-telefono .wa-directo svg,.opciones-wa i svg {color:white;width:24px;height:24px}
+.opciones-wa a:is(:hover,:focus-visible) {text-decoration:none}
+.opciones-wa a:is(:hover,:focus-visible) i {background:white}
+.opciones-wa a:is(:hover,:focus-visible) svg {color:#087949}
+@media(max-width:380px){
+  .opciones-wa a {padding-inline:10px}
+  .fila-telefono .dato b {font-size:14px}
+}
