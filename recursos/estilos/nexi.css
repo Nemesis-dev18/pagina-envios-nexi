@@ -76,23 +76,6 @@ small {
   overflow: hidden;
   padding-block: clamp(60px, 6vw, 106px);
 }
-.hero:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #110529 0%, #260954 39%, transparent 62%),
-    url(../imagenes/eliza.png) right center/100% auto no-repeat;
-  z-index: -2;
-}
-.hero:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #110529, #260954 49%, transparent 60%);
-  z-index: -1;
-  mask-image: linear-gradient(transparent, black 17%, black 88%, transparent);
-}
 .hero small {
   color: #efbaff;
 }
@@ -242,14 +225,6 @@ summary {
   .hero p {
     font-size: 17px;
   }
-  .hero:before {
-    background-size:
-      100% 100%,
-      100% auto;
-  }
-  .hero:after {
-    mask-image: none;
-  }
 }
 @media (max-width: 760px) {
   .brand i {
@@ -284,18 +259,6 @@ summary {
   .hero p {
     max-width: none;
   }
-  .hero:before {
-    background:
-      linear-gradient(#180838, transparent 26%),
-      url(../imagenes/eliza.png) right center/180% auto;
-    inset: auto 0 0;
-    height: 72vw;
-  }
-  .hero:after {
-    background: linear-gradient(90deg, #180838, transparent 16%);
-    inset: auto 0 0;
-    height: 72vw;
-  }
   .grid {
     grid-template-columns: 1fr;
   }
@@ -325,20 +288,7 @@ summary {
 footer {
   padding-bottom: 100px;
 }
-@media (min-width: 761px) {
-  .hero:after {
-    background:
-      linear-gradient(90deg, #110529, #260954 52%, transparent 59%),
-      radial-gradient(ellipse 14% 16% at 52% 81%, #260954 36%, transparent 85%);
-    mask-image: none;
-  }
-}
 @media (max-width: 760px) {
-  .hero:after {
-    background:
-      linear-gradient(90deg, #180838 4%, transparent 18%),
-      radial-gradient(ellipse 19% 20% at 17% 85%, #34105b 36%, transparent 85%);
-  }
   .wa {
     font-size: 14px;
     padding: 9px 13px;
@@ -362,20 +312,6 @@ h2 {
   display: flex;
   align-items: center;
   background: #1e093c;
-}
-.hero:before {
-  background:
-    linear-gradient(90deg, #190734 0%, #270952 52%, transparent 60%),
-    url(../imagenes/eliza.png) right center/100% auto no-repeat;
-  inset: 0;
-  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
-  max-height: 60vw;
-  margin: auto;
-}
-.hero:after {
-  background: radial-gradient(ellipse 13% 18% at 52% 81%, #270952 35%, transparent 85%);
-  max-height: 60vw;
-  margin: auto;
 }
 .hero p {
   font-size: clamp(17px, 1.4vw, 21px);
@@ -492,7 +428,7 @@ ol li:before {
 .questions a {
   font-weight: 650;
 }
-.inner .card {
+.inner .contacto-directo {
   margin-bottom: 28px;
 }
 .inner h1 {
@@ -545,22 +481,6 @@ ol li:before {
     padding: 48px 6% 74vw;
   }
   .hero:before,
-  .hero:after {
-    max-height: none;
-    inset: auto 0 0;
-    height: 72vw;
-    mask-image: none;
-  }
-  .hero:before {
-    background:
-      linear-gradient(#1e093c, transparent 26%),
-      url(../imagenes/eliza.png) right center/180% auto;
-  }
-  .hero:after {
-    background:
-      linear-gradient(90deg, #1e093c 4%, transparent 18%),
-      radial-gradient(ellipse 21% 18% at 16% 83%, #34105b 40%, transparent 90%);
-  }
   form,
   .split,
   ol {
@@ -620,16 +540,32 @@ ol li:before {
     transition: none !important;
   }
 }
-@media (max-width: 760px) {
-  .hero:after {
-    background:
-      linear-gradient(90deg, #1e093c 6%, transparent 22%),
-      radial-gradient(ellipse 19% 17% at 11% 35%, #241045 35%, transparent 78%),
-      radial-gradient(ellipse 21% 18% at 16% 83%, #34105b 40%, transparent 90%);
-  }
-}
 .social {
   flex-wrap: wrap;
   gap: 12px;
   font-size: 14px;
+}
+
+.contacto-marca {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 42px);
+  background: linear-gradient(125deg, #481577, #2b0e56);
+  border: 1px solid #efceff47;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.contacto-marca strong {
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.contacto-marca .btn {
+  margin-top: 12px;
+  background-color: #f4c4ff;
+  color: #260944;
+}
+.contacto-marca .btn:is(:hover, :focus-visible) {
+  background-color: #ffdeff;
 }

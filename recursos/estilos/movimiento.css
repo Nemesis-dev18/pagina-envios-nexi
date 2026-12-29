@@ -275,17 +275,15 @@ main section,
   width: 52.5%;
   aspect-ratio: 840/976;
   z-index: -2;
+  mix-blend-mode: screen;
 }
 .airspace:before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url(../imagenes/eliza.png) right center/190.4762% auto no-repeat;
-  mask-image:
-    radial-gradient(ellipse 55% 44% at 55% 47%, #000 80%, transparent 100%),
-    radial-gradient(ellipse 20% 13% at 9% 74%, transparent 64%, #000),
-    radial-gradient(ellipse 15% 13% at 4% 39%, transparent 60%, #000);
-  mask-composite: intersect;
+  inset: 24% 6% 27%;
+  background: url(../imagenes/marca.png) 50% 13% / 268% auto no-repeat;
+  clip-path: polygon(0 22%, 32% 0, 100% 0, 100% 91%, 46% 95%, 38% 91%, 36% 87%, 0 85%);
+  filter: invert(1) hue-rotate(180deg) contrast(1.35) brightness(.9) saturate(1.45);
 }
 .airspace svg {
   position: absolute;
