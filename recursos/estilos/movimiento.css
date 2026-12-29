@@ -283,7 +283,6 @@ main section,
   height: auto;
   left: 3%;
   top: 17%;
-  clip-path: url("#silueta-globo");
 }
 .airspace svg {
   position: absolute;
