@@ -37,15 +37,9 @@
     <main>
       <section class="hero">
         <aside class="airspace" aria-hidden="true">
+          <img class="globo" src="recursos/imagenes/globo-nexienvios.png" alt="" width="764" height="597" fetchpriority="high" />
           <svg viewBox="0 0 840 976" fill="none">
             <defs>
-              <filter id="perfil-marca" color-interpolation-filters="sRGB">
-                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.6 0 2 0 -0.56" result="marca"/>
-                <feMorphology in="marca" operator="dilate" radius="2" result="borde"/>
-                <feFlood flood-color="#210537"/>
-                <feComposite in2="borde" operator="in"/>
-                <feComposite in="marca" operator="over"/>
-              </filter>
               <radialGradient id="beacon">
                 <stop stop-color="#fff" />
                 <stop offset=".24" stop-color="#ffd1ff" />

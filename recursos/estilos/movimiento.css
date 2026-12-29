@@ -254,7 +254,7 @@ main section,
   position: relative;
 }
 .hero {
-  background: radial-gradient(ellipse at 75% 48%, #9651da 0%, #6324a4 26%, #361366 55%, #1c093c 90%);
+  background: radial-gradient(ellipse at 75% 48%, #48148e 0%, #54209b 26%, #361366 55%, #1c093c 90%);
 }
 .hero::before,
 .hero::after {
@@ -273,18 +273,20 @@ main section,
 }
 @media (max-width: 760px) {
   .hero {
-    background: radial-gradient(ellipse 95% 49% at 50% 79%, #9651da, #60229f 51%, transparent 100%), #290e50;
+    background: radial-gradient(ellipse 95% 49% at 50% 79%, #48148e, #54209b 51%, transparent 100%), #290e50;
   }
 }
 
-.airspace:before {
-
-  content: "";
+.airspace .globo {
   position: absolute;
-  inset: 24% 6% 27%;
-  background: url(../imagenes/marca.png) 50% 13% / 268% auto no-repeat;
-  clip-path: polygon(0 22%, 32% 0, 100% 0, 100% 91%, 46% 95%, 38% 91%, 36% 87%, 0 85%);
-  filter: invert(1) hue-rotate(180deg) contrast(1.35) brightness(0.9) saturate(1.45) url("#perfil-marca");
+  width: 96%;
+  height: auto;
+  left: 3%;
+  top: 17%;
+  mask-image:
+    radial-gradient(ellipse 36% 43% at 46% 49%, black 84%, transparent 100%),
+    radial-gradient(ellipse 18% 25% at 78% 26%, black 76%, transparent 100%),
+    radial-gradient(ellipse 21% 25% at 24% 56%, black 76%, transparent 100%);
 }
 .airspace svg {
   position: absolute;
@@ -329,6 +331,7 @@ main section,
 @media (min-width: 761px) {
   .hero {
     padding-bottom: max(90px, 6vw);
+    min-height: max(calc(100svh - 84px), min(42vw, 825px));
   }
 }
 @media (max-width: 760px) {

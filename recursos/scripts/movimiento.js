@@ -2,6 +2,7 @@
 (() => {
   const root = document.documentElement;
   const hero = document.querySelector(".hero");
+  const globe = hero?.querySelector(".globo");
   const orbit = hero?.querySelector(".airspace svg");
   const footer = document.querySelector(".terminal");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -92,6 +93,7 @@
     }
     dx += (aimX - dx) * ease;
     dy += (aimY - dy) * ease;
+    if (globe) globe.style.transform = "translate3d(" + (-dx * .55) + "px," + (-dy * .55) + "px,0)";
     if (orbit) orbit.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
     if (
       Math.abs(dx - aimX) + Math.abs(dy - aimY) > 0.1 ||
@@ -170,6 +172,7 @@
       cancelAnimationFrame(frame);
       frame = dx = dy = 0;
       if (orbit) orbit.style.transform = "";
+      if (globe) globe.style.transform = "";
       for (const animation of animations) animation.cancel();
     }
     progress();
