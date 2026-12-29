@@ -1,0 +1,635 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    17px/1.55 system-ui,
+    sans-serif;
+  color: #170932;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+summary:hover {
+  text-decoration: underline;
+}
+header,
+footer,
+nav,
+.brand,
+.social {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+}
+header,
+footer,
+section {
+  padding: 64px max(6vw, (100vw - 1220px)/2);
+}
+header,
+footer {
+  justify-content: space-between;
+}
+header {
+  padding-block: 17px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.brand {
+  gap: 5px;
+}
+.brand i {
+  width: 74px;
+  height: 50px;
+  background: url(../imagenes/marca.png) 50% 13%/280% auto;
+}
+.brand b {
+  font:
+    bold italic 28px/1 Arial,
+    sans-serif;
+  color: #41068d;
+  letter-spacing: -1px;
+}
+small {
+  display: block;
+  font:
+    bold 13px system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: #7021c6;
+}
+.brand small {
+  font-size: 9px;
+  letter-spacing: 0.29em;
+  color: #180936;
+}
+.hero {
+  background: #180838;
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(60px, 6vw, 106px);
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #110529 0%, #260954 39%, transparent 62%),
+    url(../imagenes/eliza.png) right center/100% auto no-repeat;
+  z-index: -2;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #110529, #260954 49%, transparent 60%);
+  z-index: -1;
+  mask-image: linear-gradient(transparent, black 17%, black 88%, transparent);
+}
+.hero small {
+  color: #efbaff;
+}
+h1,
+h2 {
+  font:
+    700 clamp(40px, 5vw, 78px) / 1.03 Arial,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+.hero h1 {
+  font-size: clamp(56px, 7vw, 112px);
+}
+em {
+  color: #efadff;
+  font-style: normal;
+}
+p {
+  max-width: 660px;
+  font-size: 20px;
+  margin: 20px 0 32px;
+}
+.hero p {
+  max-width: min(42vw, 510px);
+  color: #efe6ff;
+}
+.btn,
+.line {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 32px;
+  background: #650bc6;
+  color: white;
+  font:
+    700 16px system-ui,
+    sans-serif;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.hero .btn {
+  background: #f0bcff;
+  color: #21043d;
+}
+.line {
+  background: transparent;
+  border-color: #fff9;
+  margin-left: 10px;
+}
+h2 {
+  font-size: clamp(34px, 4vw, 56px);
+  margin: 12px 0 30px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.grid a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f6f0ff;
+  color: #6307bb;
+  padding: 25px;
+  border-radius: 15px;
+  font:
+    bold 23px Arial,
+    sans-serif;
+}
+.grid span {
+  color: #220943;
+}
+.grid a:hover {
+  background: #eadbff;
+}
+.pale,
+.inner {
+  background: linear-gradient(115deg, #faf8ff, #ede2ff);
+}
+.pale a,
+.inner .grid a {
+  background: white;
+}
+.inner {
+  min-height: 62vh;
+}
+.inner p a,
+.pale p a {
+  text-decoration: underline;
+}
+.card {
+  width: min(100%, 620px);
+  border-radius: 18px;
+}
+footer {
+  background: #14062e;
+  color: white;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+strong {
+  font-size: 22px;
+  color: #e7aeff;
+}
+.social {
+  list-style: none;
+  padding: 0;
+  gap: 18px;
+}
+.social svg {
+  width: 24px;
+  height: 24px;
+}
+.social [aria-disabled] {
+  opacity: 0.6;
+}
+input,
+details {
+  display: block;
+  width: min(100%, 580px);
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #cab5ec;
+  border-radius: 10px;
+  margin: 5px 0 18px;
+  background: white;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+@media (max-width: 950px) {
+  header {
+    flex-wrap: wrap;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero p {
+    font-size: 17px;
+  }
+  .hero:before {
+    background-size:
+      100% 100%,
+      100% auto;
+  }
+  .hero:after {
+    mask-image: none;
+  }
+}
+@media (max-width: 760px) {
+  .brand i {
+    width: 48px;
+    height: 34px;
+  }
+  .brand b {
+    font-size: 21px;
+  }
+  .brand small {
+    font-size: 7px;
+  }
+  .btn,
+  .line {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+  .line {
+    margin-left: 3px;
+  }
+  header {
+    gap: 16px;
+    padding-inline: 4%;
+  }
+  section,
+  footer {
+    padding-block: 38px;
+  }
+  .hero {
+    padding: 44px 6% 72vw;
+  }
+  .hero p {
+    max-width: none;
+  }
+  .hero:before {
+    background:
+      linear-gradient(#180838, transparent 26%),
+      url(../imagenes/eliza.png) right center/180% auto;
+    inset: auto 0 0;
+    height: 72vw;
+  }
+  .hero:after {
+    background: linear-gradient(90deg, #180838, transparent 16%);
+    inset: auto 0 0;
+    height: 72vw;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    flex-direction: column;
+    align-items: start;
+  }
+  p {
+    font-size: 17px;
+  }
+}
+.wa {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #087949;
+  color: white;
+  font-weight: bold;
+  padding: 12px 18px;
+  border-radius: 40px;
+  box-shadow: 0 5px 22px #12062944;
+  z-index: 5;
+}
+footer {
+  padding-bottom: 100px;
+}
+@media (min-width: 761px) {
+  .hero:after {
+    background:
+      linear-gradient(90deg, #110529, #260954 52%, transparent 59%),
+      radial-gradient(ellipse 14% 16% at 52% 81%, #260954 36%, transparent 85%);
+    mask-image: none;
+  }
+}
+@media (max-width: 760px) {
+  .hero:after {
+    background:
+      linear-gradient(90deg, #180838 4%, transparent 18%),
+      radial-gradient(ellipse 19% 20% at 17% 85%, #34105b 36%, transparent 85%);
+  }
+  .wa {
+    font-size: 14px;
+    padding: 9px 13px;
+  }
+}
+body {
+  font-family: system-ui, sans-serif;
+}
+#toggle {
+  display: none;
+}
+header {
+  font-size: 15px;
+}
+h1,
+h2 {
+  letter-spacing: -0.055em;
+}
+.hero {
+  min-height: calc(100svh - 84px);
+  display: flex;
+  align-items: center;
+  background: #1e093c;
+}
+.hero:before {
+  background:
+    linear-gradient(90deg, #190734 0%, #270952 52%, transparent 60%),
+    url(../imagenes/eliza.png) right center/100% auto no-repeat;
+  inset: 0;
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  max-height: 60vw;
+  margin: auto;
+}
+.hero:after {
+  background: radial-gradient(ellipse 13% 18% at 52% 81%, #270952 35%, transparent 85%);
+  max-height: 60vw;
+  margin: auto;
+}
+.hero p {
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+.hero h1 {
+  animation: enter 0.55s both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+form,
+.split,
+ol,
+.routes {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+form {
+  max-width: 900px;
+  padding: clamp(18px, 3vw, 44px);
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 10px 45px #3412560b;
+  font-size: 15px;
+}
+.wide {
+  grid-column: 1/-1;
+}
+label {
+  font-weight: 650;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  max-width: none;
+  font: 400 16px system-ui;
+  color: #201334;
+  background: #fcfaff;
+  border: 1px solid #c8bada;
+  border-radius: 9px;
+  padding: 14px;
+  margin: 8px 0 0;
+}
+textarea {
+  resize: vertical;
+}
+:focus-visible {
+  outline: 3px solid #b176ff;
+  outline-offset: 3px;
+}
+.alt {
+  color: #490191;
+  background: #efe4ff;
+}
+.routes {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 28px;
+}
+.routes a,
+.questions details,
+details {
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid #dcd4ea;
+  border-radius: 0;
+  background: none;
+  max-width: 900px;
+  width: 100%;
+  margin: 0;
+}
+.routes a:after {
+  content: "↗";
+  float: right;
+  color: #7021c6;
+}
+.questions p,
+details p {
+  font-size: 17px;
+}
+.split {
+  align-items: center;
+  background: #1c0736;
+  color: white;
+}
+.split small {
+  color: #efbaff;
+}
+ol {
+  list-style: none;
+  padding: 0;
+  grid-template-columns: repeat(3, 1fr);
+  counter-reset: step;
+  margin: 36px 0;
+}
+li b {
+  display: block;
+  font-size: 21px;
+  margin: 10px 0;
+}
+ol li:before {
+  counter-increment: step;
+  content: "0" counter(step);
+  color: #7624cb;
+  font-weight: 700;
+}
+.pale > a,
+.split a,
+.questions a {
+  font-weight: 650;
+}
+.inner .card {
+  margin-bottom: 28px;
+}
+.inner h1 {
+  max-width: 1050px;
+}
+.inner {
+  min-height: 60vh;
+}
+.brand b {
+  letter-spacing: -1.6px;
+}
+.brand small {
+  letter-spacing: 0.32em;
+}
+@media (max-width: 1000px) {
+  header {
+    flex-wrap: wrap;
+  }
+  #toggle {
+    display: block;
+    order: 2;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: #461080;
+    padding: 6px;
+  }
+  header > .btn {
+    margin-left: auto;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    order: 3;
+    width: 100%;
+    padding: 12px 0;
+    gap: 18px;
+  }
+  .routes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    padding: 48px 6% 74vw;
+  }
+  .hero:before,
+  .hero:after {
+    max-height: none;
+    inset: auto 0 0;
+    height: 72vw;
+    mask-image: none;
+  }
+  .hero:before {
+    background:
+      linear-gradient(#1e093c, transparent 26%),
+      url(../imagenes/eliza.png) right center/180% auto;
+  }
+  .hero:after {
+    background:
+      linear-gradient(90deg, #1e093c 4%, transparent 18%),
+      radial-gradient(ellipse 21% 18% at 16% 83%, #34105b 40%, transparent 90%);
+  }
+  form,
+  .split,
+  ol {
+    grid-template-columns: 1fr;
+  }
+  header {
+    gap: 6px;
+    font-size: 14px;
+  }
+  header > .btn {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+  .routes {
+    gap: 0 12px;
+    font-size: 14px;
+  }
+  .brand b {
+    font-size: 19px;
+  }
+  .brand small {
+    letter-spacing: 0.2em;
+  }
+  .brand i {
+    width: 40px;
+    height: 30px;
+  }
+  .hero h1 {
+    font-size: clamp(43px, 13vw, 65px);
+  }
+  .hero p {
+    max-width: 98%;
+  }
+  .line,
+  .hero .btn {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .wa {
+    bottom: 12px;
+  }
+  footer {
+    padding-bottom: 90px;
+  }
+}
+@media (max-width: 360px) {
+  header .brand i {
+    display: none;
+  }
+  .routes {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .hero:after {
+    background:
+      linear-gradient(90deg, #1e093c 6%, transparent 22%),
+      radial-gradient(ellipse 19% 17% at 11% 35%, #241045 35%, transparent 78%),
+      radial-gradient(ellipse 21% 18% at 16% 83%, #34105b 40%, transparent 90%);
+  }
+}
+.social {
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}

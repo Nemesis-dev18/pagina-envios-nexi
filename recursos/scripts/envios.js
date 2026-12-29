@@ -1,0 +1,77 @@
+const menu = document.querySelector("#toggle");
+menu.onclick = () =>
+  menu.setAttribute("aria-expanded", document.querySelector("nav").classList.toggle("open"));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    menu.click();
+    menu.focus();
+  }
+});
+const quote = document.querySelector("#quote");
+const chat = (text) => location.assign("https://wa.me/573127554796?text=" + encodeURIComponent(text));
+if (quote) {
+  // Los dos selectores usan el mismo catálogo para evitar alias de un mismo país.
+  const codigos =
+    "AW AF AO AI AX AL AD AE AR AM AS AQ TF AG AU AT AZ BI BE BJ BQ BF BD BG BH BS BA BL BY BZ BM BO BR BB BN BT BV BW CF CA CC CH CL CN CI CM CD CG CK CO KM CV CR CU CW CX KY CY CZ DE DJ DM DK DO DZ EC EG ER EH ES EE ET FI FJ FK FR FO FM GA GB GE GG GH GI GN GP GM GW GQ GR GD GL GT GF GU GY HK HM HN HR HT HU ID IM IN IO IE IR IQ IS IL IT JM JE JO JP KZ KE KG KH KI KN KR KW LA LB LR LY LC LI LK LS LT LU LV MO MF MA MC MD MG MV MX MH MK ML MT MM ME MN MP MZ MR MS MQ MU MW MY YT NA NC NE NF NG NI NU NL NO NP NR NZ OM PK PA PN PE PH PW PG PL PR KP PT PY PS PF QA RE RO RU RW SA SD SN SG GS SH SJ SB SL SV SM SO PM RS SS ST SR SK SI SE SZ SX SC SY TC TD TG TH TJ TK TM TL TO TT TN TR TV TW TZ UG UA UM UY US UZ VA VC VE VG VI VN VU WF WS YE ZA ZM ZW".split(
+      " ",
+    );
+  const nombres = new Intl.DisplayNames(["es-CO"], { type: "region" });
+  const paises = codigos.map((c) => nombres.of(c)).sort((a, b) => a.localeCompare(b, "es"));
+  const { paisOrigen, pais } = quote.elements;
+  for (const campo of [paisOrigen, pais]) {
+    campo.add(new Option("Selecciona un país", ""));
+    for (const nombre of paises) campo.add(new Option(nombre, nombre));
+  }
+  paisOrigen.value = "Colombia";
+  const destino = new URLSearchParams(location.search).get("pais");
+  if (paises.includes(destino)) pais.value = destino;
+  function validarRuta() {
+    const local = pais.value && pais.value === paisOrigen.value;
+    pais.setCustomValidity(
+      local ? "Solo hacemos envíos internacionales. Elige un país de destino distinto del origen." : "",
+    );
+    return !local;
+  }
+  for (const campo of [paisOrigen, pais]) campo.addEventListener("change", validarRuta);
+  validarRuta();
+  quote.onsubmit = (e) => {
+    e.preventDefault();
+    if (!validarRuta() || !quote.checkValidity()) return quote.reportValidity();
+    const fields = new FormData(quote);
+    const names = {
+      oficina: "Atención",
+      tipo: "Envío",
+      paisOrigen: "País de origen",
+      origen: "Ciudad de origen",
+      pais: "País de destino",
+      ciudad: "Ciudad y código postal",
+      peso: "Peso (kg)",
+      medidas: "Medidas (cm)",
+      contenido: "Contenido",
+    };
+    chat(
+      [
+        "Hola, Eliza. Quiero cotizar un envío internacional.",
+        ...Array.from(fields)
+          .filter(([, v]) => v.trim())
+          .map(([k, v]) => names[k] + ": " + v.trim()),
+      ].join("\n"),
+    );
+  };
+}
+const track = document.querySelector("#track");
+if (track)
+  track.onsubmit = (e) => {
+    e.preventDefault();
+    const { carrier, guia } = Object.fromEntries(new FormData(track));
+    if (e.submitter?.value === "wa")
+      return chat(
+        "Hola, Eliza. ¿Me ayudas a consultar la guía internacional " + guia + " de " + carrier + "?",
+      );
+    const portal = {
+      DHL: "https://www.dhl.com/co-es/home/rastreo.html?tracking-id=",
+      FedEx: "https://www.fedex.com/fedextrack/?trknbr=",
+      UPS: "https://www.ups.com/track?loc=es_CO&tracknum=",
+    };
+    location.assign(portal[carrier] + encodeURIComponent(guia));
+  };
